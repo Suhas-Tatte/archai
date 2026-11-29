@@ -113,9 +113,10 @@ password: neo4j
 Create a `.env` file in the root directory:
 
 ```
-NEO4J_URI=bolt://localhost:7687
-NEO4J_USERNAME=neo4j
-NEO4J_PASSWORD=your_password_here
+GROQ_API_KEY=...
+NEO4J_URI=...
+NEO4J_USERNAME=...
+NEO4J_PASSWORD=...
 ```
 
 ---
@@ -165,7 +166,7 @@ pip install -r requirements.txt
 
 Run:
 ```
-python -m graph_layer.ingestion
+python -m graph_layer.ingestion_data
 ```
 Expected output:
 
@@ -223,5 +224,38 @@ The system will automatically:
 - Set up environment
 - Install dependencies
 - Load dataset into Neo4j
+
+---
+
+## Temporary Map Feature Demo
+
+To quickly verify map functionality, a temporary webpage is available at:
+
+- `map_demo/index.html`
+- `scripts/map_demo.py`
+
+### Run the demo
+
+From the repository root:
+
+```bash
+python scripts/map_demo.py
+```
+
+Open this URL in your browser:
+
+`http://127.0.0.1:8090`
+
+### What to verify
+
+- Map loads successfully
+- Site markers appear on the map
+- Clicking a marker shows site details (name, district/state, latitude/longitude)
+
+### Notes
+
+- Data source is auto-selected from:
+  1. `data/data/sites.csv`
+  2. `data/dummy_data/sites.csv` (fallback)
 
 ---

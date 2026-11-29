@@ -1,0 +1,8 @@
+//Ingestion cmd
+python -m graph_layer.ingestion_data
+
+//llm cmd 
+python -m llm.main
+
+//streamlit cmd 
+streamlit runn app.py 
